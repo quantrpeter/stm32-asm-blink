@@ -54,3 +54,10 @@ delay:
 .thumb_func
 fault:
     b    fault
+
+.data
+    .ascii "peter1"
+    .ascii "peter2"
+    .asciz "peter3"
+    .asciz "peter4"
+    

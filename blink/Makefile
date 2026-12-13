@@ -1,7 +1,7 @@
 CROSS_COMPILE ?= arm-none-eabi-
 
 .PHONY: all debug flash clean
-all: build/blink-ram.elf
+all: build/blink-ram.elf build/blink-flash.elf
 
 build:
 	mkdir -p $@
@@ -21,4 +21,15 @@ flash: build/blink-flash.elf
 	openocd -f openocd.cfg -c "gdb_port disabled" -c "program $< verify reset exit"
 
 clean:
-	rm -rf build
+	rm -fr build
+
+dumpelf:
+	arm-none-eabi-objdump -S build/blink-flash.elf
+	arm-none-eabi-readelf -S build/blink-flash.elf
+
+dumpVectorSection:
+	arm-none-eabi-objdump -d -j .vectors build/blink-flash.elf
+
+dumpVectorByteByByte:
+	arm-none-eabi-objcopy -O binary --only-section=.vectors build/blink-flash.elf /tmp/vectors.bin                          
+	xxd -g 1 /tmp/vectors.bin
