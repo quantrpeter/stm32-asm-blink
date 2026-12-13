@@ -2,17 +2,30 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug blink in RAM (ST-Link)",
+      "name": "Debug blink blackpill",
       "type": "cortex-debug",
       "request": "launch",
       "servertype": "openocd",
       "cwd": "${workspaceFolder}",
-      "executable": "${workspaceFolder}/build/blink-ram.elf",
-      "configFiles": ["${workspaceFolder}/openocd.cfg"],
+      "executable": "${workspaceFolder}/blink_blackpill/build/blink-ram.elf",
+      "configFiles": ["${workspaceFolder}/blink_blackpill/openocd.cfg"],
       "preLaunchTask": "Build blink RAM image",
       "breakAfterReset": true,
-      "overrideLaunchCommands": ["source load-ram.gdb"],
-      "overrideRestartCommands": ["source load-ram.gdb"]
+      "overrideLaunchCommands": ["source blink_blackpill/load-ram.gdb"],
+      "overrideRestartCommands": ["source blink_blackpill/load-ram.gdb"]
+    },
+    {
+      "name": "Debug blink l476rg",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/blink_nucleo_l476rg/build/blink-ram.elf",
+      "configFiles": ["${workspaceFolder}/blink_nucleo_l476rg/openocd.cfg"],
+      "preLaunchTask": "Build blink RAM image",
+      "breakAfterReset": true,
+      "overrideLaunchCommands": ["source blink_nucleo_l476rg/load-ram.gdb"],
+      "overrideRestartCommands": ["source blink_nucleo_l476rg/load-ram.gdb"]
     }
   ]
 }
