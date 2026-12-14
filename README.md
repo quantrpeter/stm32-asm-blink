@@ -1,6 +1,6 @@
 This repo is for STM32 raw assembly coding
 
-References:
+**References:**
 
 Your STM32F411 and STM32L476RG use **Cortex-M4**, which has an **MPU**, not an MMU.
 
