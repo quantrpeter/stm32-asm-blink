@@ -57,7 +57,10 @@ fault:
 
 .data
     .ascii "peter1"
+    .balign 4,0xf4
     .ascii "peter2"
+    .balign 4
     .asciz "peter3"
+    .balign 4
     .asciz "peter4"
     

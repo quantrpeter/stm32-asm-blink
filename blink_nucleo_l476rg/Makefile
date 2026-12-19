@@ -31,5 +31,5 @@ dumpVectorSection:
 	arm-none-eabi-objdump -d -j .vectors build/blink-flash.elf
 
 dumpVectorByteByByte:
-	arm-none-eabi-objcopy -O binary --only-section=.vectors build/blink-flash.elf /tmp/vectors.bin                          
+	arm-none-eabi-objcopy -O binary --only-section=.vectors build/blink-flash.elf /tmp/vectors.bin
 	xxd -g 1 /tmp/vectors.bin
